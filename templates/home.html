@@ -1,0 +1,171 @@
+{% extends "index.html" %}
+{% load static %}
+
+{% block page %}
+
+<!-- 🔥 LOGIN SUCCESS MESSAGE -->
+{% if messages %}
+<div id="login-alert-wrapper">
+    {% for message in messages %}
+    <div class="login-alert {% if message.tags == 'error' %}alert-error{% endif %}">
+        {{ message }}
+    </div>
+    {% endfor %}
+</div>
+{% endif %}
+
+<div class="container mx-auto mt-10 relative">
+
+    <!-- Background Images -->
+    <div class="absolute inset-0 -z-10">
+        <div class="flex justify-between items-center">
+            <img src="{% static 'img/burger.png' %}" class="w-80 object-contain">
+            <img src="{% static 'img/biriyani.png' %}" class="w-[450px] h-[450px] object-contain">
+        </div>
+    </div>
+
+    <!-- Heading -->
+    <div class="flex justify-center mt-20">
+        <h2 class="text-5xl text-gray-700 font-bold text-center max-w-4xl">
+            Order food & groceries. Discover best restaurants. Swiggy it!
+        </h2>
+    </div>
+
+    <!-- 🔍 SEARCH BAR (CLICK TO REDIRECT) -->
+    <div class="flex justify-center mt-10">
+        <div class="w-5/6">
+            <div class="flex gap-4">
+                <div class="w-1/2 flex justify-center">
+                    <div class="w-3/4 bg-white rounded-xl border border-slate-300 px-3 py-3">
+                        <div class="flex items-center gap-4">
+                            <i class="fa-solid fa-location-dot text-slate-800"></i>
+
+                            <input type="text" id="locationInput" onkeyup="searchLocation(event)"
+                                placeholder="Search for area, street name..."
+                                class="w-full bg-transparent outline-none text-sm text-slate-700 placeholder-slate-400">
+                        </div>
+
+                        <ul id="locationResults" class="mt-3 rounded-lg bg-white"></ul>
+
+                    </div>
+                </div>
+                <script src="{% static 'js/location.js' %}"></script>
+
+
+                <!-- Search Dish (CLICK → SEARCH PAGE) -->
+                <div class="w-1/2">
+                    <a href="{% url 'search_food' %}">
+                        <div class="flex items-center bg-white border border-slate-300 rounded-xl
+                                   cursor-pointer hover:shadow-md transition">
+
+                            <input type="text" readonly
+                                class="w-full h-14 bg-white rounded-xl text-sm pl-5 cursor-pointer focus:outline-none"
+                                placeholder="Search dish or category..">
+
+                            <i class="fa-solid fa-magnifying-glass text-slate-600 pr-5"></i>
+                        </div>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories -->
+    {% include 'cards/category_layout.html' %}
+
+    <!-- Restaurants -->
+    <div class="flex items-center justify-between px-20 mt-60">
+        <h2 class="text-xl text-gray-600 font-medium">
+            Discover Best Restaurants
+        </h2>
+        <a href="{% url 'hotels' %}" class="text-sm text-blue-600 cursor-pointer">
+            See All
+        </a>
+    </div>
+
+    {% include "cards/hotel_card.html" %}
+</div>
+<style>
+    h2,
+    h3,
+    p,
+    input {
+        font-family: 'Poppins', sans-serif;
+    }
+
+    #login-alert-wrapper {
+        position: fixed;
+        top: 90px;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 9999;
+    }
+
+    .login-alert {
+        background: #16a34a;
+        color: white;
+        padding: 14px 28px;
+        border-radius: 8px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        animation: slideDown 0.4s ease;
+        font-size: 16px;
+    }
+
+    .alert-error {
+        background: #dc2626;
+    }
+
+    @keyframes slideDown {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* 📱 Mobile devices */
+    @media (max-width: 640px) {
+        #login-alert-wrapper {
+            top: 70px;
+            width: 90%;
+        }
+
+        .login-alert {
+            padding: 12px 16px;
+            font-size: 14px;
+            text-align: center;
+        }
+    }
+
+    /* 📱 Tablets */
+    @media (max-width: 1024px) {
+        .login-alert {
+            font-size: 15px;
+        }
+    }
+</style>
+
+
+<!-- AUTO HIDE ALERT -->
+<script>
+    setTimeout(() => {
+        const alertBox = document.getElementById("login-alert-wrapper");
+        if (alertBox) alertBox.remove();
+    }, 2000);
+</script>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const city = localStorage.getItem("selectedCity");
+    if (city) {
+        document.getElementById("selectedCity").innerText = city;
+    }
+});
+</script>
+
+{% endblock page %}

@@ -1,0 +1,38 @@
+{% load static %}
+
+{% for i in foods %}
+<div class="w-80 bg-gray-200 rounded-lg shadow-md overflow-hidden">
+
+    <!-- Image -->
+    <div class="h-40 relative">
+        <img src="{{ i.food_img.url }}" class="w-full h-full object-cover">
+
+        <div class="absolute inset-0 bg-gradient-to-t from-gray-800 via-black/60 to-transparent"></div>
+
+        <div class="absolute bottom-2 px-4 w-full flex justify-between items-center">
+            <h3 class="text-orange-500 text-lg font-semibold">
+                {{ i.name }}
+            </h3>
+            <h3 class="text-white text-lg">
+                ⭐ {{ i.rating }}
+            </h3>
+        </div>
+    </div>
+
+    <!-- Content -->
+    <div class="px-4 py-3">
+        <div class="flex justify-between text-sm text-gray-600">
+            <span>{{ i.hotel_name }}</span>
+            <span>₹ {{ i.price }}</span>
+        </div>
+
+        <!-- Add to cart -->
+        <form action="{% url 'add_to_cart' i.id %}" method="POST" class="mt-3">
+            {% csrf_token %}
+            <button class="w-full bg-orange-500 hover:bg-orange-600 text-white py-2 rounded-lg">
+                Add to Cart
+            </button>
+        </form>
+    </div>
+</div>
+{% endfor %}

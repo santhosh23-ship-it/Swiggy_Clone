@@ -1,0 +1,33 @@
+{% load static %}
+
+
+<!-- Categories -->
+<div class="flex gap-4 mt-8">
+    {% for cat in categories %}
+        <div class="bg-white p-3 rounded shadow text-center">
+            <img src="{{ cat.cat_img.url }}" class="h-20 mx-auto">
+            <p class="font-semibold">{{ cat.name }}</p>
+        </div>
+    {% endfor %}
+</div>
+
+<div class="py-5 px-5 mt-5 flex justify-center" style="margin-right: 2000px;">
+    <div class="flex w-5/6">
+        {% for data in category %}
+
+        <div style="padding-top: 250px;margin: 20px;margin-left: 15px;" class="w-36 h-36 text-center  " id="category_card">
+            <a href="foods/{{data.id}}/{{data.name}}">
+            <div class="w-24 h-24 rounded-full bg-gray-200 flex items-center justify-center mx-auto hover:bg-orange-600 cursor-pointer">
+                <div>
+                    <div class="flex justify-center items-center ">
+                        <img src="{{data.cat_img.url}}" alt="" class="w-24 h-24 rounded-full object-cover hover:w-20 hover:h-20 transition-all duration-300">
+                    </div>
+                </div>
+            </div>
+            </a>
+            <h2 class="text-gray-600 text-sm text-center mt-4" style="margin-top: 15px;">{{data.name}}</h2>
+        </div>
+
+        {% endfor %}
+    </div>
+</div>

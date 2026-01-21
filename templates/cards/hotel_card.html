@@ -1,0 +1,79 @@
+{% load static %}
+
+<div class="w-full flex justify-center">
+    <div class="slider-container">
+        <div class="slider-track">
+
+            {% for data in hotel %}
+            <div class="slider-item card w-80 rounded-lg bg-gray-200 shadow-sm pb-2 m-4">
+                    {% include './hotel.html' %}               
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+<style>
+.slider-container {
+    width: 90%;
+    overflow: hidden;
+    margin: auto;
+}
+
+.slider-track {
+    display: flex;
+    gap: 16px;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slider-item {
+    flex: 0 0 22%;
+}
+
+/* Tablet */
+@media (max-width: 1024px) {
+    .slider-item {
+        flex: 0 0 33%;
+    }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+    .slider-item {
+        flex: 0 0 50%;
+    }
+}
+
+@media (max-width: 480px) {
+    .slider-item {
+        flex: 0 0 80%;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+
+    const track = document.querySelector('.slider-track');
+    const items = document.querySelectorAll('.slider-item');
+
+    if (!items.length) return;
+
+    const gap = 16;
+    const itemWidth = items[0].offsetWidth + gap;
+    let position = 0;
+
+    function autoSlide() {
+        position -= itemWidth;
+
+        if (Math.abs(position) >= itemWidth * items.length) {
+            position = 0;
+        }
+
+        track.style.transform = `translateX(${position}px)`;
+    }
+
+    setInterval(autoSlide, 3000);
+});
+</script>

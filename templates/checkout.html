@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Payment</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .checkout-container {
+            max-width: 700px;
+            margin: 60px auto;
+            background: #ffffff;
+            border-radius: 12px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            padding: 30px;
+        }
+
+        .checkout-title {
+            font-size: 24px;
+            font-weight: 600;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            border: 1px solid #e5e7eb;
+            border-radius: 10px;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #fc8019;
+            background: #fff7f0;
+        }
+
+        /* ✅ highlight selected option */
+        .payment-option input:checked + .payment-label {
+            color: #fc8019;
+            font-weight: 600;
+        }
+
+        .payment-option input {
+            margin-right: 15px;
+            transform: scale(1.2);
+        }
+
+        .payment-label {
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .payment-label img {
+            width: 40px;
+            height: 40px;
+            object-fit: contain;
+        }
+
+        .total-section {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #ddd;
+        }
+
+        .total-amount {
+            font-size: 22px;
+            font-weight: 700;
+            color: #16a34a;
+        }
+
+        .place-order-btn {
+            width: 100%;
+            margin-top: 30px;
+            background: #fc8019;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 18px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .place-order-btn:hover {
+            background: #e86c00;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="checkout-container">
+
+    <div class="checkout-title">Payment Method</div>
+
+    <form method="POST" action="{% url 'place_order' %}">
+        {% csrf_token %}
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="COD" required>
+            <span class="payment-label">
+                <img src="{% static 'img/cod.png' %}" alt="COD">
+                Cash on Delivery
+            </span>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="PhonePe">
+            <span class="payment-label">
+                <img src="{% static 'img/phonepe.png' %}" alt="PhonePe">
+                PhonePe
+            </span>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="Paytm">
+            <span class="payment-label">
+                <img src="{% static 'img/paytm.png' %}" alt="Paytm">
+                Paytm
+            </span>
+        </label>
+
+        <label class="payment-option">
+            <input type="radio" name="payment" value="GPay">
+            <span class="payment-label">
+                <img src="{% static 'img/gpay.png' %}" alt="GPay">
+                GPay
+            </span>
+        </label>
+
+        <div class="total-section">
+            <span>Total Amount</span>
+            <span class="total-amount">₹ {{ total }}</span>
+        </div>
+
+        <button type="submit" class="place-order-btn">
+            Place Order
+        </button>
+
+    </form>
+</div>
+
+</body>
+</html>
